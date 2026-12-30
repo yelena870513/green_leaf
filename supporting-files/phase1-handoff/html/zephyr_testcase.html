@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zephyr Test Case</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #dbeafe; border-radius: 8px; padding: 20px; max-width: 960px; }
+    h1 { color: #14532d; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #ecfdf5; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .critical { background: #fee2e2; color: #991b1b; }
+    .story { background: #dbeafe; color: #1e3a8a; }
+    pre { background: #111827; color: #f9fafb; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .note { color: #475569; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Zephyr Test Case GL-T1</h1><p><span class='badge story'>GL-101</span></p><h2>Guest happy path completes checkout</h2><p><strong>Priority:</strong> High</p><h3>Steps</h3><ol><li>Add a catalog item to the cart.</li><li>Proceed to checkout and enter name, email, and shipping address.</li><li>Submit the order without applying a promo code.</li><li>Verify the success page shows an order ID.</li></ol><p><strong>Expected:</strong> Order confirmation page displays a valid order ID and total.</p>
+  </div>
+</body>
+</html>

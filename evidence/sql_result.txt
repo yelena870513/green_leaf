@@ -1,0 +1,3 @@
+id | user_id | total_amount | order_status | promo_applied | created_at | email
+-------------------------------------------------------------------------------
+01M9G3642N555Y4CM2GHCBN1T0 | 01M9G3642NFX093EY8CRSW4CSC | 7.99 | placed |  | 2026-12-10T13:44:48.981Z | capstone.guest@example.test

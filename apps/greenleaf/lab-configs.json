@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "description": "Clean GreenLeaf baseline; no active defects.",
+    "defects": {}
+  },
+  "capstone_module_2": {
+    "description": "Capstone Module 2 — Automation, SQL, Git, AI Sign-Off. Same defects remain active.",
+    "defects": {
+      "G-PROMO-500": true,
+      "G-PROMO-OVERLAP": true
+    }
+  }
+}

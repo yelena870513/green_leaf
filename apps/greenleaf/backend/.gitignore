@@ -1,0 +1,5 @@
+dist/
+*.tsbuildinfo
+*.db
+*.db-journal
+database/

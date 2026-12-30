@@ -1,0 +1,44 @@
+# Test Summary Report Prompt — GreenLeaf Checkout Overhaul
+
+## Role
+Act as the QA Lead responsible for summarizing sprint test results and recommending whether the checkout overhaul is ready for release.
+
+## Audience
+Write for the Product Owner and release committee. Use plain language to explain how each defect affects shoppers and what QA must verify before release.
+
+## Scope
+Summarize the sprint’s QA work across test planning, defect discovery, Playwright automation, SQL backend validation, and version control traceability. The test plan covered guest checkout, required fields, invalid email, and empty-cart behavior. The available execution evidence confirms the automated guest checkout and SQL verification. Describe any commit, pull request, or Jira linkage only if supported by lab evidence.
+
+## Defect 1 — Mobile UI
+Report GL-B01 as a critical release blocker. At the tested mobile viewport width of 375 px, the Apply Promo button overlapped Submit Order and blocked shoppers from placing an order. The Phase 1 finding identifies the affected layout as widths below 768 px. Both buttons should be visible and independently usable.
+Severity — Critical
+Environment — GreenLeaf Grocers, checkout page at a 375 px mobile viewport
+Evidence — Mobile viewport screenshot captured in the lab VM as a BrowserStack substitute
+Steps to reproduce
+1. Open the GreenLeaf Grocers catalog on a mobile device or in a mobile browser session with a 375 px viewport.
+2. Add any product to the cart, open the cart, and select Proceed to Checkout.
+3. On the checkout page, scroll to the promo code and order submission controls.
+4. Attempt to tap Submit Order.
+Actual result — The Apply Promo button overlaps Submit Order and prevents the shopper from tapping it to place the order.
+
+Expected result — Both buttons are fully visible and independently tappable. A shopper can submit the order without interacting with the promo controls.
+## Defect 2 — Promo API
+Report GL-B02 as a critical release blocker. Sending the expired code `EXPIRED20` to `POST /api/promo/validate` returned HTTP 500 (Internal Server Error). The expected behavior is HTTP 400 with a clear message explaining that the promo code is invalid, so the shopper can remove it and continue checkout.
+Severity — Critical
+Environment — GreenLeaf Grocers, checkout promo validation API
+Evidence — Phase 1 records a 500 Internal Server Error for POST /api/promo/validate. Confirm whether POST /api/promos, the endpoint named in the rubric, reproduces the same response before attaching the final evidence.
+Steps to reproduce
+1. In the API client, send a POST request to /api/promos on the GreenLeaf lab server.
+2. Set Content-Type to application/json and use this body.
+{
+  "code": "EXPIRED20"
+}
+3. Inspect the response status and body. To reproduce the recorded Phase 1 failure, send the same request to POST /api/promo/validate.
+Actual result recorded in Phase 1 — The validation endpoint returns 500 Internal Server Error when it receives EXPIRED20.
+
+Expected result — The API returns 400 Bad Request with a clear message indicating that the promo code has expired. The code is rejected and the shopper can continue checkout without the discount.
+## Automation and backend validation status
+The Playwright guest checkout happy-path test passed in Chromium, with 1 test passed. The SQL query confirmed an order row for `capstone.guest@example.test` with status `placed`, a total of 7.99, and a blank `promo_applied` field.
+
+## Release recommendation
+Recommend **No-Go** until both critical defects are fixed and QA verifies the fixes. Retest that shoppers can use both checkout buttons independently on mobile and can continue checkout after an expired promo code is rejected. Then rerun the automated guest checkout and confirm that the order is saved in the database.

@@ -1,0 +1,7 @@
+{
+  "name": "@apps/greenleaf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GreenLeaf Grocers — guest e-commerce capstone target.",
+  "type": "module"
+}
